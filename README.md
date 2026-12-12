@@ -43,6 +43,12 @@ npm run dev
 npm run dev -- --open
 ```
 
+## API docs
+
+Swagger UI is served at `/api/docs`, and the OpenAPI document at `/api/openapi.json`.
+
+When you add an endpoint under `src/routes/api`, describe it in `src/lib/server/openapi.ts`. A unit test fails if the two do not match.
+
 ## Building
 
 To create a production version of your app:
@@ -52,4 +58,5 @@ npm run build
 ```
 
 You can preview the production build with `npm run preview`.
+
 # svelte-mordern-boilerplate
