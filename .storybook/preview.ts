@@ -1,4 +1,5 @@
 import { definePreview } from '@storybook/sveltekit';
+import '../src/routes/layout.css';
 
 export default definePreview({
 	addons: [],

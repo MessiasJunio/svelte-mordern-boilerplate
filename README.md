@@ -43,6 +43,29 @@ npm run dev
 npm run dev -- --open
 ```
 
+## MEPRO APP
+
+The MEPRO APP site, with the same Firebase accounts and Firestore data as the original.
+
+| Address                  | What it is                                 |
+| ------------------------ | ------------------------------------------ |
+| `/login`                 | Login                                      |
+| `/`                      | The app. Without a login it opens `/login` |
+| `/aluno`                 | Student area                               |
+| `/catalogo?e=COMPANY`    | Public catalogue                           |
+| `/ajuda`, `/privacidade` | Help centre and privacy policy             |
+
+The old `.html` addresses still work (`src/hooks.ts`).
+
+- `src/lib/firebase`: the config of both projects and the SDK. Development, `localhost` and any hostname with "staging" use `mepro-staging`; **every other hostname uses production**.
+- `src/lib/auth`: login, waiting time after failures, single device per user, and the end of a session.
+- `src/lib/mepro/js`: the app screens, carried over from `MEPRO_APP/public/js`. They are classic scripts that share one global scope. `src/lib/mepro/app.ts` loads them and gives them Firebase as the global `MEPRO`.
+- `src/service-worker`: push notifications.
+
+Each page is its own document (`data-sveltekit-reload` in `app.html`), because `estilo.css` and Tailwind both style bare elements.
+
+The Firestore rules and indexes, the WhatsApp worker and the Android app stay in the MEPRO_APP repository. A new production domain must be allowed in the Firebase console if the API key is restricted by website.
+
 ## API docs
 
 Swagger UI is served at `/api/docs`, and the OpenAPI document at `/api/openapi.json`.
@@ -54,7 +77,7 @@ When you add an endpoint under `src/routes/api`, describe it in `src/lib/server/
 To create a production version of your app:
 
 ```sh
-npm run build
+bun run --bun build
 ```
 
 You can preview the production build with `npm run preview`.

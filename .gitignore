@@ -1,27 +1,43 @@
+# Dependencies
 node_modules
 
-# Output
-.output
-.vercel
-.netlify
-.wrangler
-.cloudflare
+# Build output
 /.svelte-kit
 /build
+/storybook-static
 
-# OS
-.DS_Store
-Thumbs.db
+# Test output
+/coverage
+test-results
+playwright-report
+.vitest-attachments
+**/__screenshots__
 
-# Env
+# Environment files and secrets
 .env
 .env.*
 !.env.example
 !.env.test
+*.pem
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Firebase
+.firebase
+*-debug.log
+
+# Logs and caches
+*.log
+*.tsbuildinfo
+.eslintcache
 
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-*storybook.log
-storybook-static
+# Personal settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

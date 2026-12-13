@@ -1,0 +1,35 @@
+/* Test environment: an 18px banner at the bottom, and everything fixed there moves up by as much. */
+#ambTeste {
+	position: fixed;
+	inset: auto 0 0;
+	height: 18px;
+	box-sizing: content-box;
+	padding-bottom: env(safe-area-inset-bottom);
+	z-index: 99999;
+	background: #b45309;
+	color: #fff;
+	font: 600 11px/18px sans-serif;
+	text-align: center;
+	pointer-events: none;
+}
+
+:root:has(#ambTeste) {
+	nav {
+		bottom: 18px !important;
+	}
+	main {
+		padding-bottom: calc(114px + env(safe-area-inset-bottom)) !important;
+	}
+	#sheet {
+		padding-bottom: calc(38px + env(safe-area-inset-bottom)) !important;
+	}
+	.fab {
+		bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+	}
+	#toast {
+		bottom: calc(158px + env(safe-area-inset-bottom)) !important;
+	}
+	#visor {
+		bottom: calc(36px + env(safe-area-inset-bottom)) !important;
+	}
+}

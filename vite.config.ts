@@ -18,7 +18,9 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			// Registered only when the user turns on push notifications.
+			serviceWorker: { register: false }
 		})
 	],
 	test: {

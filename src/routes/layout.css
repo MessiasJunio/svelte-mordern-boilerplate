@@ -1,3 +1,21 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+@theme {
+	--color-brand: #3d5afe;
+	--color-brand-light: #4a66ff;
+	--color-brand-dark: #2c45d6;
+	--color-accent: #ff6b4a;
+	--color-canvas: #f3f6f8;
+	--color-ink: #16232b;
+	--color-muted: #61727c;
+	--color-line: #dfe6ea;
+	--color-danger: #c0392b;
+}
+
+@layer base {
+	body {
+		@apply bg-canvas text-ink;
+	}
+}
