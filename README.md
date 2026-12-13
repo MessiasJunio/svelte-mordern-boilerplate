@@ -62,7 +62,9 @@ The old `.html` addresses still work (`src/hooks.ts`).
 - `src/lib/mepro/js`: the app screens, carried over from `MEPRO_APP/public/js`. They are classic scripts that share one global scope. `src/lib/mepro/app.ts` loads them and gives them Firebase as the global `MEPRO`.
 - `src/service-worker`: push notifications.
 
-Each page is its own document (`data-sveltekit-reload` in `app.html`), because `estilo.css` and Tailwind both style bare elements.
+- `src/routes/*.css`: Tailwind. `tailwind.css` is the shared setup, and each page adds its colours as theme tokens (`bg-pri`, `text-mut`). The app scripts build HTML with class names such as `btn` and toggle them, so those stay as component classes written with `@apply`.
+
+Each page is its own document (`data-sveltekit-reload` in `app.html`), because `estilo.css` and the login's Tailwind Preflight both style bare elements.
 
 The Firestore rules and indexes, the WhatsApp worker and the Android app stay in the MEPRO_APP repository. A new production domain must be allowed in the Firebase console if the API key is restricted by website.
 

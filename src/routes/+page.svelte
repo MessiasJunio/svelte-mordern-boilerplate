@@ -1,9 +1,9 @@
 <script lang="ts">
 	import './estilo.css';
-	import './staging.css';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { session, type Account } from '#lib/auth/session.svelte.ts';
+	import StagingBanner from '#lib/components/StagingBanner.svelte';
 	import { environment } from '#lib/firebase/config.ts';
 	import { startApp } from '#lib/mepro/app.ts';
 
@@ -184,5 +184,5 @@
 />
 
 {#if environment === 'staging'}
-	<div id="ambTeste">AMBIENTE DE TESTE (staging) · cópia da produção</div>
+	<StagingBanner />
 {/if}

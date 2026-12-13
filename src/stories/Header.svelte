@@ -1,5 +1,4 @@
 <script lang="ts">
-	import './header.css';
 	import Button from './Button.svelte';
 
 	interface Props {
@@ -13,9 +12,17 @@
 </script>
 
 <header>
-	<div class="storybook-header">
+	<div
+		class="flex items-center justify-between border-b border-black/10 px-5 py-[15px] font-['Nunito_Sans','Helvetica_Neue',Helvetica,Arial,sans-serif]"
+	>
 		<div>
-			<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+			<svg
+				class="inline-block align-top"
+				width="32"
+				height="32"
+				viewBox="0 0 32 32"
+				xmlns="http://www.w3.org/2000/svg"
+			>
 				<g fill="none" fill-rule="evenodd">
 					<path
 						d="M10 0h12a10 10 0 0110 10v12a10 10 0 01-10 10H10A10 10 0 010 22V10A10 10 0 0110 0z"
@@ -28,11 +35,11 @@
 					<path d="M27.2 10.6v11.2l-10.5 6V16.5l10.5-6zM15.7 4.4v11L6 10l9.7-5.5z" fill="#91BAF8" />
 				</g>
 			</svg>
-			<h1>Acme</h1>
+			<h1 class="my-1.5 ml-2.5 inline-block align-top text-[20px] leading-none font-bold">Acme</h1>
 		</div>
-		<div>
+		<div class="[&>button+button]:ml-2.5">
 			{#if user}
-				<span class="welcome">
+				<span class="mr-2.5 text-[14px] text-[#333]">
 					Welcome, <b>{user.name}</b>!
 				</span>
 				<Button size="small" onclick={onLogout} label="Log out" />

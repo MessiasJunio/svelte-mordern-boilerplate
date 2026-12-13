@@ -11,6 +11,3 @@ bun.lockb
 # MEPRO APP code carried over as is, so it can be compared with the original
 /src/lib/mepro/js/
 /src/lib/mepro/*.js
-/src/routes/**/*.css
-!/src/routes/layout.css
-!/src/routes/staging.css

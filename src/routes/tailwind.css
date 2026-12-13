@@ -1,0 +1,8 @@
+/* Tailwind for the MEPRO pages. They have their own base styles, so Preflight is left out. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+
+@theme {
+	/* In pixels: these pages set the root font size to 15px, which would shrink a rem scale. */
+	--spacing: 4px;
+}
